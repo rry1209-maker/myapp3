@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보니타 샘 (Bonita Sam)</title>
+    <!-- 폰트 불러오기 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 기본 폰트 설정 */
+        body {
+            font-family: 'Gowun Dodum', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 배경색 그라데이션 애니메이션 */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 메인 프로필 카드 (글래스모피즘 효과) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            z-index: 10;
+            padding: 3rem;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px 0 rgba(31, 38, 135, 0.3);
+        }
+
+        /* 이름 폰트 */
+        .name-title {
+            font-family: 'Jua', sans-serif;
+            font-size: 2.5rem;
+            color: #ff6b81;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.7);
+            margin-bottom: 1rem;
+        }
+
+        /* 배경에서 움직이는 '보니타 샘' 이펙트 컨테이너 */
+        #floating-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* 떠다니는 텍스트 스타일 */
+        .floating-text {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'Jua', sans-serif;
+            font-size: 1.5rem;
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+
+        /* 떠다니는 애니메이션 */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* 음악 재생 버튼 스타일 */
+        .music-btn {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: #d6336c;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 154, 158, 0.6);
+        }
+
+        .playing-icon {
+            display: none;
+        }
+        
+        .is-playing .playing-icon {
+            display: inline-block;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        .is-playing .paused-icon {
+            display: none;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-3px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 배경 애니메이션 요소들이 들어갈 공간 -->
+    <div id="floating-background"></div>
+
+    <!-- 배경 음악 (bg.mp3 연결) -->
+    <audio id="bg-music" loop>
+        <source src="bg.mp3" type="audio/mpeg">
+        브라우저가 오디오 태그를 지원하지 않습니다.
+    </audio>
+
+    <!-- 메인 프로필 카드 -->
+    <div class="glass-card">
+        <!-- 프로필 이미지 (원하시는 이미지 주소로 변경 가능합니다) -->
+        <div class="mx-auto w-32 h-32 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg bg-white flex items-center justify-center">
+            <span class="text-4xl">🌸</span>
+        </div>
+        
+        <h1 class="name-title">보니타 샘</h1>
+        <h2 class="text-xl font-bold text-gray-700 mb-4">Bonita Sam</h2>
+        
+        <p class="text-gray-700 leading-relaxed mb-8">
+            안녕하세요! 아름다운 하루를 만들어가는<br>
+            보니타 샘의 공간에 오신 것을 환영합니다.<br>
+            항상 긍정적이고 따뜻한 에너지를 전해드려요! ✨
+        </p>
+
+        <!-- 음악 재생 버튼 -->
+        <button id="music-toggle" class="music-btn" onclick="toggleMusic()">
+            <span class="paused-icon">🎵 음악 재생하기</span>
+            <span class="playing-icon">🎶 음악 재생 중... (클릭 시 정지)</span>
+        </button>
+        
+        <!-- SNS 또는 링크들 (필요시 사용) -->
+        <div class="mt-8 flex justify-center space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center hover:bg-white transition text-gray-600 hover:text-pink-500 shadow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/60 flex items-center justify-center hover:bg-white transition text-gray-600 hover:text-pink-500 shadow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. 배경 애니메이션 이펙트 생성 ('보니타 샘' 떠다니기) ---
+        const backgroundContainer = document.getElementById('floating-background');
+        const effectTexts = ['보니타 샘', 'Bonita', '✨', '🌸', '🎵'];
+        const textCount = 25; // 떠다닐 요소의 개수
+
+        for (let i = 0; i < textCount; i++) {
+            createFloatingElement();
+        }
+
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            
+            // 텍스트 랜덤 지정
+            const randomText = effectTexts[Math.floor(Math.random() * effectTexts.length)];
+            el.innerText = randomText;
+            
+            // 시작 위치(좌우), 크기, 투명도, 애니메이션 시간 랜덤 설정
+            const leftPosition = Math.random() * 100; // 0% ~ 100%
+            const fontSize = Math.random() * 1.5 + 0.8; // 0.8rem ~ 2.3rem
+            const animDuration = Math.random() * 10 + 10; // 10s ~ 20s
+            const animDelay = Math.random() * 10; // 0s ~ 10s
+
+            el.style.left = `${leftPosition}%`;
+            el.style.fontSize = `${fontSize}rem`;
+            el.style.animationDuration = `${animDuration}s`;
+            el.style.animationDelay = `-${animDelay}s`; // 화면에 즉시 나타나게 딜레이 음수 처리
+
+            backgroundContainer.appendChild(el);
+        }
+
+
+        // --- 2. 배경 음악 재생/정지 제어 ---
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        // 볼륨 설정 (0.0 ~ 1.0)
+        audio.volume = 0.5;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                musicBtn.classList.remove('is-playing');
+            } else {
+                // 오디오 재생 처리 및 에러 핸들링 (브라우저 정책 우회용)
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        // 재생 성공
+                        musicBtn.classList.add('is-playing');
+                    })
+                    .catch(error => {
+                        // 재생 실패 (파일이 없거나 정책 문제)
+                        console.log("Audio playback failed: ", error);
+                        alert("음악 파일(bg.mp3)을 재생할 수 없습니다. 파일이 있는지 확인해주세요.");
+                        isPlaying = false; // 상태 롤백
+                        return;
+                    });
+                }
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
